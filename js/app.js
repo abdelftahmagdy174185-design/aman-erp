@@ -2222,7 +2222,7 @@ SCREENS.repcash = async (el) => {
   const accSel = accs.some(a => a.id === +sessionStorage.rcAcc) ? +sessionStorage.rcAcc : accs[0]?.id;
   const accOpts = sel => accs.map(a => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
   const lineRow = () => `<tr class="lr"><td><input class="lc" placeholder="العميل" autocomplete="off"></td><td style="width:96px"><input class="la" type="number" min="0" inputmode="decimal"></td></tr>`;
-  const expRow = () => `<tr class="xr"><td><select class="xi">${itemOpts}</select><select class="xv" hidden>${vehOpts}</select></td><td style="width:96px"><input class="xa" type="number" min="0" inputmode="decimal"></td></tr>`;
+  const expRow = () => `<tr class="xr"><td><select class="xi">${itemOpts}</select><select class="xv" hidden>${vehOpts}</select><input class="xn" placeholder="إيضاح المصروف" style="margin-top:4px;width:100%"></td><td style="width:96px"><input class="xa" type="number" min="0" inputmode="decimal"></td></tr>`;
   const block = () => `<div class="rcb" style="border:1px solid var(--border,#d9dee5);border-radius:10px;padding:10px;background:var(--surface,#fff)">
     <div style="display:flex;gap:6px;margin-bottom:6px"><input class="rcr" list="rcl" placeholder="اسم المندوب" autocomplete="off" style="flex:1;font-weight:700">
       <select class="rca" style="flex:1" title="الخزنة اللي النقدية هتدخلها">${accOpts(accSel)}</select></div>
@@ -2278,7 +2278,7 @@ SCREENS.repcash = async (el) => {
       for (const r of $$('.xr', b)) { const a = Number($('.xa', r).value) || 0, it = $('.xi', r); if (!a) continue;
         if (!it.value) { it.focus(); return toast('اختار بند المصروف', 'err'); }
         if (it.selectedOptions[0].dataset.v === '1' && !$('.xv', r).value) { $('.xv', r).focus(); return toast('المصروف ده لازم يتسجل على عربية', 'err'); }
-        expenses.push({ item_id: +it.value, vehicle_id: $('.xv', r).value || null, amount: a, notes: '' }); }
+        expenses.push({ item_id: +it.value, vehicle_id: $('.xv', r).value || null, amount: a, notes: $('.xn', r).value.trim() }); }
       if (!lines.length) return toast('اكتب النقدية الأول', 'err');
       const c = lines.reduce((t, x) => t + x.amount, 0), s = expenses.reduce((t, x) => t + x.amount, 0);
       if (s > c) return toast('المصروفات أكبر من النقدية', 'err');
