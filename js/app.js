@@ -1030,7 +1030,7 @@ const prodSub = p => { const a = S.stock.get(p.id)?.available; return `${money(p
 const TAREK_ID = -1; // خاص بالشركة الأصلية؛ متعطل في نسخة أمان
 const TAREK = [];
 const TAREK_MISSING = [];
-const tarekNote = () => `<details open class="tarek"><summary><b>أسعار د طارق جاد</b>: اكتب السعر بإيدك في الفاتورة حسب الكمية</summary>
+const tarekNote = () => `<details open class="tarek"><summary><b>أسعار خاصة</b>: اكتب السعر بإيدك في الفاتورة حسب الكمية</summary>
   <div class="alert alert-warn" style="margin:6px 0">⚠ ${TAREK_MISSING.join('، ')}: لو طلبها اتأكد من سعرها ضروري الأول. وأي صنف من غير سعر هنا اتأكد من سعره برضه.</div>
   ${TAREK.map(g => `<div class="section-title" style="margin-top:8px">${esc(g.t)}</div><table class="data-table"><thead><tr>${g.h.map((x, i) => `<th${i ? ' class="n"' : ''}>${esc(x)}</th>`).join('')}</tr></thead><tbody>
     ${g.r.map(r => `<tr>${r.map((x, i) => i ? `<td class="n">${x == null ? '<span class="text-danger">اتأكد</span>' : money(x)}</td>` : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}</details>`;
@@ -1178,7 +1178,7 @@ SCREENS.invoice = async (el) => {
   $('#cu').addEventListener('blur', () => setTimeout(custInfo, 200));
   picker($('#cu'), { items: () => S.customers.filter(c => c.active), text: c => c.name + ' ' + (c.phone || '') + ' ' + (c.address || ''), label: c => c.name, sub: c => esc([c.phone, c.address].filter(Boolean).join(' · ')), max: 30,
     onPick: c => { $('#cu').value = custLabel(c); custInfo(); $('#ps').focus(); const want = c.id === TAREK_ID ? 'tarek' : (c.price_mode || ''), cur = tk ? 'tarek' : pm;
-      if (want !== cur) { setMode(want); toast(want === 'tarek' ? 'د طارق جاد: أسعاره ظاهرة في الجنب، اكتب السعر بإيدك' : c.price_mode ? `العميل ده بـ«${PMSHORT[c.price_mode]}»` : 'رجعت للسعر العادي', 'warn'); } } });
+      if (want !== cur) { setMode(want); toast(want === 'tarek' ? 'أسعار خاصة: ظاهرة في الجنب، اكتب السعر بإيدك' : c.price_mode ? `العميل ده بـ«${PMSHORT[c.price_mode]}»` : 'رجعت للسعر العادي', 'warn'); } } });
   const setMode = async m => { if (m === 'tarek') { tk = true; m = ''; } else tk = false; pm = m; $('#pm').value = tk ? 'tarek' : m; showTk();
     try { SP = await spMap(m); } catch (e) { pm = ''; $('#pm').value = ''; SP = null; toast('مقدرتش أحسب الأسعار الخاصة: ' + (e.message || ''), 'err'); }
     cart.forEach(l => { const p = prod(l.product_id); if (p) l.price = wPrice(p); }); draw(); };
@@ -1452,7 +1452,7 @@ SCREENS.back = async (el) => {
   el.onclick = async e => { const b = e.target.closest('[data-id]'); if (!b) return; await q(sb.rpc('ack_invoice', { p_id: +b.dataset.id })); SCREENS.back(el); indicators(); };
 };
 
-// ---------- المراجع (يوسف): كل فواتير المخزن + طلب رجوع اللي متباعش آخر اليوم ----------
+// ---------- المراجع: كل فواتير المخزن + طلب رجوع اللي متباعش آخر اليوم ----------
 const revState = i => i.status === 'approved' ? badge('approved', 'اعتمدت' + (i.approver_name ? ' · ' + i.approver_name : ''))
   : i.status === 'merged' ? badge('approved', 'اتسحبت لفاتورة')
   : i.status === 'cancelled' ? badge('cancelled', i.returned_at ? 'رجعت المخزن' : 'اتلغت')
