@@ -1077,7 +1077,7 @@ SCREENS.invoice = async (el) => {
       <div class="section-title">بيانات العميل</div>
       <div style="position:relative"><input id="cu" placeholder="اكتب حرف من اسم العميل أو رقمه واختار (F3)، أو اكتب الاسم بإيدك" autocomplete="off"></div>
       <div id="cinfo"></div>
-      <div class="form-group" style="margin-top:8px"><label>نوع السعر</label><select id="pm"><option value="">السعر العادي</option><optgroup label="سعر خاص: سعر مين؟"><option value="k75">${PMODES.k75}</option></optgroup><option value="cost">${PMODES.cost}</option><option value="qebli">${PMODES.qebli}</option></select><div id="pmw"></div><div id="tkn"></div></div>
+      <div class="form-group" style="margin-top:8px" hidden><label>نوع السعر</label><select id="pm"><option value="">السعر العادي</option><optgroup label="سعر خاص: سعر مين؟"><option value="k75">${PMODES.k75}</option></optgroup><option value="cost">${PMODES.cost}</option><option value="qebli">${PMODES.qebli}</option></select><div id="pmw"></div><div id="tkn"></div></div>
       <div id="newc" hidden><div class="alert alert-warn" style="margin-top:8px">✍ اسم مكتوب بإيدك: هيتكتب على الفاتورة بس، ومش هيتسجل عميل في السيستم. الحسابات هي اللي هتربطه بالعميل الصح وقت الاعتماد.</div>
         <div class="row"><div class="form-group"><label>تليفون</label><input id="cph" dir="ltr"></div><div class="form-group"><label>المندوب</label><select id="crep">${peopleOptions('rep')}</select></div></div>
         <div class="form-group"><label>العنوان</label><input id="cad"></div></div>
@@ -1177,7 +1177,7 @@ SCREENS.invoice = async (el) => {
   $('#cu').oninput = custInfo;
   $('#cu').addEventListener('blur', () => setTimeout(custInfo, 200));
   picker($('#cu'), { items: () => S.customers.filter(c => c.active), text: c => c.name + ' ' + (c.phone || '') + ' ' + (c.address || ''), label: c => c.name, sub: c => esc([c.phone, c.address].filter(Boolean).join(' · ')), max: 30,
-    onPick: c => { $('#cu').value = custLabel(c); custInfo(); $('#ps').focus(); const want = c.id === TAREK_ID ? 'tarek' : (c.price_mode || ''), cur = tk ? 'tarek' : pm;
+    onPick: c => { $('#cu').value = custLabel(c); custInfo(); $('#ps').focus(); const want = '', cur = tk ? 'tarek' : pm; /* أمين المخزن: السعر العادي بس */
       if (want !== cur) { setMode(want); toast(want === 'tarek' ? 'أسعار خاصة: ظاهرة في الجنب، اكتب السعر بإيدك' : c.price_mode ? `العميل ده بـ«${PMSHORT[c.price_mode]}»` : 'رجعت للسعر العادي', 'warn'); } } });
   const setMode = async m => { if (m === 'tarek') { tk = true; m = ''; } else tk = false; pm = m; $('#pm').value = tk ? 'tarek' : m; showTk();
     try { SP = await spMap(m); } catch (e) { pm = ''; $('#pm').value = ''; SP = null; toast('مقدرتش أحسب الأسعار الخاصة: ' + (e.message || ''), 'err'); }
