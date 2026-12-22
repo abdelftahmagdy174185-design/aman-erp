@@ -3793,7 +3793,7 @@ SCREENS.master = async (el, arg) => {
   $('#mf').oninput = e => { term = e.target.value.trim(); draw(); };
   $('#moff').onchange = e => { showOff = e.target.checked; fill(); draw(); };
   el.addEventListener('input', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { const b = $('[data-save]', tr); if (b) b.hidden = false; } });
-  el.addEventListener('change', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { const b = $('[data-save]', tr); if (b) b.hidden = false; } });
+  el.addEventListener('change', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { const b = $('[data-save]', tr); if (b) { b.hidden = false; if (!e.target.closest('select[data-cat]') || e.target.value !== '__new') setTimeout(() => b.click(), 150); } } }); /* حفظ تلقائي لكل تغيير */
   el.onclick = async e => {
     if (e.target.closest('[data-add]')) { const o = val($('#newr')); if (!o.name) return toast('اكتب الاسم', 'err'); await busy(e.target.closest('button'), async () => { await q(sb.from(tab).insert(o)); toast('اتضاف'); }); }
     else if (e.target.closest('[data-save]')) { const tr = e.target.closest('tr'); await busy(e.target.closest('button'), async () => { await q(sb.from(tab).update(val(tr)).eq('id', +tr.dataset.id)); toast('اتحفظ'); }); }
